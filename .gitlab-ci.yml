@@ -6,16 +6,16 @@ stages:
 
 before_script:
   - pwd
-  - echo $CI_BUILD_REF_NAME
+  - echo $CI_COMMIT_REF_NAME
   - git remote -v
   - git reset --hard HEAD
   - git stash
-  - git pull origin $CI_BUILD_REF_NAME
+  - git pull origin $CI_COMMIT_REF_NAME
 
 after_script:
   - git reset --hard HEAD
   - git stash
-  - git pull origin $CI_BUILD_REF_NAME
+  - git pull origin $CI_COMMIT_REF_NAME
 
 # The two rules this bundle exists to hold. Neither needs node_modules, so this
 # runs alongside the install rather than after it, and fails in seconds.
